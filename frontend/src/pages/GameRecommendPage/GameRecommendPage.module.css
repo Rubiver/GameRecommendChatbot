@@ -1,0 +1,92 @@
+.mainContainer {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    background-color: var(--background-color);
+    overflow-y: hidden;
+}
+
+.sideBar{
+    width: 10%;
+    height: 80%;
+    display: flex;
+}
+
+.sideBarBtn{
+    width: 48px;
+    height: 48px;
+}
+
+
+/* ======================================= */
+/* 사용자 질문 입력 영역 (하단 고정 및 Gemini 스타일) */
+/* ======================================= */
+.userInputFixedArea {
+  position: absolute;
+  bottom: 80px;
+  /* ⭐ 사이드바 너비만큼 왼쪽에서 시작하도록 조정 */
+  left: 20%; /* 사이드바 너비에 맞춰 20% */
+  right: 20%;
+  padding: 1rem; /* 메인 콘텐츠의 좌우 패딩과 일치하도록 */
+
+  background-color: white;
+  z-index: 1000;
+  max-height: 30%;
+  overflow-y: hidden;
+  box-sizing: border-box;
+  border-top: 1px solid #e0e0e0;
+}
+
+.geminiInputContainer {
+  display: flex;
+  justify-content: center; /* 내부 폼을 중앙 정렬 */
+  align-items: flex-end;
+  padding: 10px 20px; /* 내부 패딩 */
+  /* 이 패딩은 userInputFixedArea의 1rem 패딩 외에 추가됩니다.
+     총 왼쪽 패딩은 20% + 1rem이 될 수 있습니다.
+     만약 userInputFixedArea의 padding을 0으로 하고 geminiInputContainer에서 모든 패딩을 처리한다면 더 직관적일 수 있습니다.
+     예: userInputFixedArea { padding: 0; left: 20%; right: 0; }
+         geminiInputContainer { padding: 1rem 20px; } (왼쪽 1rem, 오른쪽 20px)
+     여기서는 이전 코드를 기반으로 유지합니다. */
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05); /* 상단 그림자 */
+  border-radius: 8px; /* 입력 폼 자체에 적용 */
+}
+
+.geminiInputForm {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  max-width: 768px; /* 입력 필드 최대 너비 제한 */
+  padding: 8px 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 25px;
+  background-color: #f7f7f7;
+}
+
+.geminiTextarea {
+  flex-grow: 1; /* 남은 공간 모두 차지 */
+  border: none;
+  outline: none;
+  resize: none; /* 사용자 임의 크기 조절 방지 */
+  background-color: transparent;
+  font-size: 1rem;
+  padding: 5px 0; /* 내부 텍스트 패딩 */
+  line-height: 1.5; /* 줄 간격 */
+  overflow-y: hidden; /* 스크롤바 숨김 (JS로 높이 조절) */
+  max-height: calc(30vh - 40px); /* userInputFixedArea max-height에서 패딩/여백 제외 */
+  /* 필요 시 텍스트 영역의 최대 높이를 여기에서 제어합니다. */
+}
+
+
+/* ======================================= */
+/* GPT 답변 영역 */
+/* ======================================= */
+.gptResponseContainer {
+  position: relative;
+  width: 100%;
+  height: 100%; /* 전체 높이에서 userInputFixedArea 높이 제외 */
+  overflow-y: auto; /* 스크롤 가능 */
+  padding: 10px; /* 내부 여백 */
+  box-sizing: border-box;
+  background-color: #f9f9f9; /* 배경색 */
+}
