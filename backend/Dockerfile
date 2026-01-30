@@ -5,7 +5,7 @@ FROM openjdk:17-jdk-slim as builder
 WORKDIR /app
 
 # Step 1: Copy only the pom.xml (or build.gradle) first
-# This allows Maven/Gradle to download dependencies (which change less frequently)
+# This  allows Maven/Gradle to download dependencies (which change less frequently)
 # in a separate Docker layer, leveraging Docker's build cache.
 COPY pom.xml .
 
